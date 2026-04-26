@@ -1,0 +1,145 @@
+:root {
+    --primary-pink: #ff85a1;
+    --dark-pink: #ff4d7d;
+    --bg-color: #fff5f7;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    background-image: radial-gradient(#ffc1e3 0.8px, transparent 0.8px);
+    background-size: 24px 24px;
+    font-family: 'Kanit', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 40px;
+    box-shadow: 0 20px 40px rgba(255, 133, 161, 0.2);
+    text-align: center;
+    width: 90%;
+    max-width: 450px;
+    border: 3px solid white;
+}
+
+.badge {
+    background: var(--primary-pink);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+h1 { color: var(--dark-pink); margin-top: 15px; font-size: 1.6rem; }
+
+/* Polaroid Effect */
+.media-card {
+    background: white;
+    padding: 12px 12px 30px 12px;
+    margin: 20px auto;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    transform: rotate(-3deg);
+    transition: 0.3s;
+}
+
+.media-card:hover { transform: rotate(0deg) scale(1.02); }
+
+.media-container {
+    width: 100%;
+    border-radius: 5px;
+    overflow: hidden;
+    background: #eee;
+}
+
+.responsive-media { width: 100%; display: block; }
+
+.polaroid-text {
+    font-family: 'Itim', cursive;
+    margin-top: 15px;
+    color: #777;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+button {
+    padding: 15px;
+    border-radius: 20px;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background: var(--primary-pink);
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 5px 0 var(--dark-pink);
+}
+
+#yesBtn:active { transform: translateY(4px); box-shadow: none; }
+
+#noBtn { background: transparent; color: #aaa; border: 1px dashed #ccc; }
+
+/* Success Screen */
+.hidden { display: none !important; }
+
+#success-screen {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: white;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.success-content h1 { font-size: 3rem; }
+.celebration-icon { font-size: 5rem; margin: 20px 0; }
+
+.back-btn { background: #eee; color: #666; font-size: 0.8rem; padding: 10px 20px; }
+/* สไตล์สำหรับวิดีโอพื้นหลังในหน้า Success */
+#bg-video-success {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: -1; /* ให้อยู่หลังสุด */
+    object-fit: cover; /* ให้วิดีโอคลุมพื้นที่ทั้งหมดโดยไม่เบี้ยว */
+    filter: brightness(0.8); /* ลดความสว่างลงนิดนึงเพื่อให้เห็นข้อความชัดขึ้น */
+}
+
+/* ปรับเนื้อหาในหน้า Success ให้ดูเด่นขึ้น */
+.success-content {
+    position: relative;
+    z-index: 1; /* ให้อยู่หน้าวิดีโอ */
+    text-align: center;
+    color: white; /* เปลี่ยนเป็นสีขาวจะได้ตัดกับวิดีโอ */
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5); /* เพิ่มเงาให้ข้อความอ่านง่าย */
+}
+
+.success-content h1 {
+    color: white; /* บังคับหัวข้อเป็นสีขาว */
+    font-size: 4rem;
+}
+
+.success-content p {
+    font-size: 1.5rem;
+    color: #fff;
+}
