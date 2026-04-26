@@ -30,27 +30,42 @@ yesBtn.addEventListener('click', () => {
 });
 
 // 3. ฟังก์ชันสร้างหัวใจฟรุ้งฟริ้ง
-function createHearts() {
-    const symbols = ['❤️', '💖', '✨', '🌸', '🎀', '🧸'];
-    for (let i = 0; i < 60; i++) {
+// เพิ่มฟังก์ชันนี้ลงในไฟล์ chom.js
+function createFlowers() {
+    const flowers = ['🌸', '🌼', '🌷', '🌻', '🌹'];
+    const container = document.body;
+
+    for (let i = 0; i < 30; i++) {
         setTimeout(() => {
-            const item = document.createElement('div');
-            item.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
-            item.style.position = 'fixed';
-            item.style.left = Math.random() * 100 + 'vw';
-            item.style.top = '100vh';
-            item.style.fontSize = (Math.random() * 20 + 20) + 'px';
-            item.style.transition = 'transform 4s linear, opacity 4s';
-            item.style.zIndex = '10000';
+            const flower = document.createElement('div');
+            flower.className = 'flower-falling';
+            flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
             
-            document.body.appendChild(item);
+            // สุ่มตำแหน่งเริ่มต้น
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.fontSize = (Math.random() * 20 + 20) + 'px';
             
-            setTimeout(() => {
-                item.style.transform = `translateY(-120vh) rotate(${Math.random() * 360}deg)`;
-                item.style.opacity = '0';
-            }, 100);
-            
-            setTimeout(() => item.remove(), 4000);
-        }, i * 100);
+            // สุ่มระยะเวลาการแอนิเมชันเพื่อให้ดูเป็นธรรมชาติ
+            const duration = Math.random() * 3 + 2 + 's';
+            flower.style.animationDuration = duration;
+
+            container.appendChild(flower);
+
+            // ลบออกเมื่อจบการแสดงผล
+            setTimeout(() => flower.remove(), 5000);
+        }, i * 200);
     }
 }
+
+// แก้ไขส่วน yesBtn.addEventListener เดิม ให้เรียกฟังก์ชันนี้ด้วย
+yesBtn.addEventListener('click', () => {
+    successScreen.classList.remove('hidden');
+    createHearts();  // หัวใจเดิม
+    createFlowers(); // เพิ่มดอกไม้ขยับได้!
+    
+    const successVideo = document.querySelector('#bg-video-success');
+    if (successVideo) {
+        successVideo.muted = false;
+        successVideo.play();
+    }
+});
