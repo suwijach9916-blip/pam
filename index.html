@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Our Memory Wall 🎀</title>
-    <link rel="stylesheet" href="love.css">
+    <link rel="stylesheet" href="index.css">
     <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500&family=Itim&display=swap" rel="stylesheet">
 </head>
 
@@ -14,15 +14,13 @@
     <div class="container">
         <header class="header-section">
             <span class="badge">Anniversary ✨</span>
-            <h1 id="text">ชมพู่อาชิมีอะไรจะบอก...</h1>
+            <h1 id="text">แพมอาชิมีอะไรจะบอก...</h1>
         </header>
 
         <div class="media-card">
             <div class="media-container">
-                <video autoplay muted loop playsinline class="responsive-media">
-                    <source src="Vdio/3aaf4ab0-b120-4a48-acc5-ff4bf9c0f1a5.mp4" type="video/mp4">
-                    <img src="your-photo.jpg" alt="Our Memory">
-                </video>
+                <!-- เปลี่ยนวิดีโอเป็นรูปภาพหน้าแรกตรงนี้ -->
+                <img src="Vdio/125524dd-2b2d-4716-9b13-c494d0880fa9.jpg" alt="Our Memory" class="responsive-media">
             </div>
             <p class="polaroid-text">The Best Day Ever 🌸</p>
         </div>
@@ -38,20 +36,26 @@
             <span>🧸</span><span>🎀</span><span>🍰</span><span>✨</span>
         </footer>
     </div>
+
+    <!-- หน้าตอนกดตกลง -->
     <div id="success-screen" class="hidden">
-        <video id="bg-video-success" autoplay muted loop playsinline>
-            <source src="Vdio/487e82b2-d5b2-4229-930f-66baa076fdde.mp4" type="video/mp4">
-        </video>
+        <!-- เปลี่ยนวิดีโอพื้นหลังเป็นรูปภาพหน้า success ตรงนี้ -->
+        <img src="Vdio/22d41e2c-5a75-487c-a62b-d67248e8c9a4.jpg" id="bg-image-success" alt="Success Background">
 
         <div class="success-content">
+            <div class="dancing-flower">🌸</div>
             <h1>เย้เย้เย้! 💖</h1>
             <p>ตอนนี้เราเป็นแฟนกันแล้วนะ!</p>
             <div class="celebration-icon">💍</div>
             <button onclick="location.reload()" class="back-btn">ดูอีกรอบ</button>
         </div>
     </div>
-
-    <script src="love.js"></script>
+    <!-- ใส่ไว้ก่อนปิด </body> -->
+    <audio id="love-song" loop>
+        <source src="music/happy accidentOfficial Audiol  Vorapat x First Anuwat .mp3" type="audio/mpeg">
+        เบราว์เซอร์ของคุณไม่รองรับการเล่นเสียง
+    </audio>
+    <script src="index.js"></script>
 </body>
 
 </html>

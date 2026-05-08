@@ -143,3 +143,115 @@ button {
     font-size: 1.5rem;
     color: #fff;
 }
+/* เพิ่ม/แก้ไข ในไฟล์เดิม */
+
+/* รูปภาพในกรอบหน้าแรก */
+.responsive-media {
+    width: 100%;
+    height: 300px; /* กำหนดความสูงรูปหน้าแรก */
+    object-fit: cover; /* ให้รูปไม่เบี้ยว */
+    display: block;
+}
+
+/* รูปพื้นหลังหน้า Success */
+#bg-image-success {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ให้รูปเต็มจอ */
+    z-index: -1;
+    filter: brightness(0.6); /* ทำให้รูปมืดลงนิดนึงเพื่อให้ตัวหนังสือสีขาวเด่น */
+}
+
+#success-screen {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.success-content {
+    color: white;
+    text-align: center;
+    text-shadow: 2px 2px 15px rgba(0,0,0,0.7);
+}
+
+/* Animation ดอกไม้ร่วง (คงเดิมไว้) */
+.flower-falling {
+    position: fixed;
+    top: -50px;
+    z-index: 10001;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+/* หน้า Success Screen */
+#success-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    background-color: #000; /* กันขอบดำถ้าภาพไม่เต็ม */
+}
+
+#bg-image-success {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ให้ภาพเต็มจอไม่เบี้ยว */
+    z-index: -1;
+    filter: brightness(0.7); /* ลดแสงภาพลงเพื่อให้ข้อความเด่น */
+}
+
+.success-content {
+    color: white;
+    text-align: center;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+}
+
+/* ดอกไม้ร่วงหล่น */
+.flower-falling {
+    position: fixed;
+    top: -50px;
+    z-index: 10001;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* ดอกไม้ดุ๊กดิ๊ก */
+.dancing-flower {
+    font-size: 70px;
+    animation: wiggle 1.5s ease-in-out infinite;
+    display: inline-block;
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(-10deg) scale(1); }
+    50% { transform: rotate(10deg) scale(1.2); }
+}
+
+.hidden {
+    display: none !important;
+}
